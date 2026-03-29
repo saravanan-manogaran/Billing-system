@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>South Indian Smart Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-copy">
+      <p class="eyebrow">Responsive Billing Dashboard</p>
+      <h1>South Indian Smart Restaurant</h1>
+      <p class="intro">Manage orders, billing, reports, and menu updates from one accessible touch-friendly screen.</p>
+    </div>
+    <div class="header-actions" aria-label="Accessibility controls">
+      <button id="contrastToggle" class="secondary-btn" type="button" aria-pressed="false">High Contrast</button>
+      <div class="font-controls" role="group" aria-label="Font size controls">
+        <button id="fontDecrease" class="secondary-btn small-btn" type="button" aria-label="Decrease font size">A-</button>
+        <button id="fontIncrease" class="secondary-btn small-btn" type="button" aria-label="Increase font size">A+</button>
+      </div>
+      <button id="voiceToggle" class="primary-btn" type="button" aria-pressed="false">Start Voice Assistant</button>
+    </div>
+  </header>
+  <nav class="top-nav" aria-label="Primary">
+    <button class="nav-tab active" data-target="menuSection" type="button">Menu</button>
+    <button class="nav-tab" data-target="reportSection" type="button">Monthly Report</button>
+    <button class="nav-tab" data-target="adminSection" type="button">Admin Menu</button>
+  </nav>
+  <main id="main-content" class="page-shell">
+    <section class="content-panel">
+      <section id="menuSection" class="page-section active" aria-labelledby="menuHeading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Counter</p>
+            <h2 id="menuHeading">Menu & Ordering</h2>
+          </div>
+          <button id="openCartBtn" class="primary-btn mobile-cart-btn" type="button">Open Cart</button>
+        </div>
+        <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+      </section>
+      <section id="reportSection" class="page-section" aria-labelledby="reportHeading" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Analytics</p>
+            <h2 id="reportHeading">Monthly Sales Report</h2>
+          </div>
+        </div>
+        <div class="report-grid">
+          <article class="stat-card"><h3>Total Revenue</h3><p id="reportRevenue" class="stat-value">Rs. 0.00</p></article>
+          <article class="stat-card"><h3>Total Orders</h3><p id="reportOrders" class="stat-value">0</p></article>
+          <article class="stat-card"><h3>Most Sold Item</h3><p id="reportTopItem" class="stat-value">No orders yet</p></article>
+        </div>
+        <div class="report-table-wrap" tabindex="0" aria-label="Completed orders list">
+          <table class="report-table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Items</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="adminSection" class="page-section" aria-labelledby="adminHeading" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Admin Control</p>
+            <h2 id="adminHeading">Menu Management</h2>
+          </div>
+        </div>
+        <form id="menuForm" class="admin-form">
+          <input id="itemId" type="hidden">
+          <label>Item Name<input id="itemName" name="itemName" type="text" required placeholder="Enter item name"></label>
+          <label>Price<input id="itemPrice" name="itemPrice" type="number" min="1" step="0.01" required placeholder="Enter price"></label>
+          <label>Image URL<input id="itemImage" name="itemImage" type="url" placeholder="Optional image URL"></label>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Save Item</button>
+            <button id="cancelEditBtn" class="secondary-btn" type="button">Cancel Edit</button>
+          </div>
+        </form>
+        <div class="report-table-wrap" tabindex="0" aria-label="Editable menu item list">
+          <table class="report-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <aside class="cart-panel" aria-labelledby="cartHeading">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Billing</p>
+          <h2 id="cartHeading">Current Cart</h2>
+        </div>
+      </div>
+      <div id="cartStatus" class="sr-only" aria-live="polite"></div>
+      <div id="cartItems" class="cart-items" tabindex="0" aria-label="Selected cart items"></div>
+      <div class="bill-summary">
+        <div class="bill-row total-row"><span>Total</span><strong id="totalValue">Rs. 0.00</strong></div>
+      </div>
+      <div class="qr-payment-card">
+        <p class="eyebrow">QR Payment</p>
+        <div class="qr-box" aria-label="UPI QR code" role="img">
+          <canvas id="qrCanvas" class="qr-canvas" width="240" height="280"></canvas>
+        </div>
+        <p class="upi-text"><strong>UPI ID:</strong> sivaharigobi2005@oksbi</p>
+      </div>
+      <div class="cart-actions">
+        <button id="clearCartBtn" class="secondary-btn" type="button">Clear Cart</button>
+        <button id="printBillBtn" class="secondary-btn" type="button">Print Bill</button>
+        <button id="checkoutBtn" class="primary-btn" type="button">Complete Order</button>
+      </div>
+    </aside>
+  </main>
+  <section class="invoice-layout" aria-hidden="true">
+    <h1>South Indian Smart Restaurant</h1>
+    <p>Smart Billing Invoice</p>
+    <div id="invoiceMeta"></div>
+    <table>
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+      <tbody id="invoiceRows"></tbody>
+    </table>
+    <div class="invoice-total">
+      <p id="invoiceGrand"></p>
+    </div>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
